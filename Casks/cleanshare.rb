@@ -3,23 +3,23 @@ cask "cleanshare" do
   version "1.0"
   sha256 "3844e82b8dce6e5b2b514885d5c5f2ae22a0057577ad002918defeca05579bad"
 
-  url "https://github.com/CarterCole/cleanshare/releases/download/v1.0/CleanShare-1.0.zip"
+  url "https://github.com/CarterCole/cleanshare/releases/download/v#{version}/CleanShare-#{version}.zip"
   name "CleanShare"
   desc "Strips share and tracking parameters from links as you copy them"
   homepage "https://cartercole.net/cleanshare"
 
-  depends_on macos: ">= :sequoia"
+  depends_on macos: :sequoia
 
   app "CleanShare.app"
+
+  zap trash: [
+    "~/Library/Preferences/com.cartertech.cleanshare.mac.plist",
+    "~/Library/Preferences/group.com.cartertech.cleanshare.plist",
+  ]
 
   caveats <<~EOS
     CleanShare is not notarized by Apple. If macOS says it cannot check it for
     malicious software, open System Settings > Privacy & Security and choose
     Open Anyway. Then allow Paste from Other Apps when it asks.
   EOS
-
-  zap trash: [
-    "~/Library/Preferences/com.cartertech.cleanshare.mac.plist",
-    "~/Library/Preferences/group.com.cartertech.cleanshare.plist",
-  ]
 end
