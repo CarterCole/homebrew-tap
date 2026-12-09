@@ -2,7 +2,6 @@
 class Llmantivirus < Formula
   desc "Antivirus and threat monitor that uses an LLM to judge what it finds"
   homepage "https://github.com/CarterCole/llmantivirus"
-  version "0.1.0"
 
   on_macos do
     on_arm do
